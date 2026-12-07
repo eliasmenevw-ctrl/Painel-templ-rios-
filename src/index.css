@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-book: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-obsidian: #101011;
+  --color-crimson-aged: #842b25;
+  --color-parchment-literary: #e9e1d3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background-color: #101011;
+    color: #e9e1d3;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100dvh;
+    background-color: #101011;
+    color: #e9e1d3;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #101011;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2c2623;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #842b25;
+  }
+}
+
+@keyframes smoke-drift-slow {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.04);
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+    opacity: 0.1;
+  }
+}
+
+.animate-smoke-drift {
+  animation: smoke-drift-slow 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-smoke-drift {
+    animation: none !important;
+  }
+}

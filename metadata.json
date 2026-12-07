@@ -1,0 +1,6 @@
+{
+  "name": "PORTAL TEMPLÁRIOS",
+  "description": "Portal oficial da comunidade brasileira Templários de DayZ para PlayStation 4 e PlayStation 5. Honre-se.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

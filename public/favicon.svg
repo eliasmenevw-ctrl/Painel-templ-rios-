@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 74" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="10" y1="6" x2="54" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8A990" />
+      <stop offset="50%" stop-color="#7C6F5D" />
+      <stop offset="100%" stop-color="#463E34" />
+    </linearGradient>
+    <radialGradient id="field" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#E9E1D3" />
+      <stop offset="70%" stop-color="#D3C5AF" />
+      <stop offset="100%" stop-color="#B3A289" />
+    </radialGradient>
+  </defs>
+  <path
+    d="M10 6H54Q56 6 56 8V27C56 46 44 59 32 68C20 59 8 46 8 27V8Q8 6 10 6Z"
+    fill="url(#rim)"
+    stroke="#101011"
+    stroke-width="2"
+  />
+  <path
+    d="M12.5 9.5H51.5Q52.5 9.5 52.5 10.5V27C52.5 44 41.8 55.5 32 63.6C22.2 55.5 11.5 44 11.5 27V10.5Q11.5 9.5 12.5 9.5Z"
+    fill="#101011"
+  />
+  <path
+    d="M14 11H50Q51 11 51 12V27C51 42.6 41 53.6 32 61.4C23 53.6 13 42.6 13 27V12Q13 11 14 11Z"
+    fill="url(#field)"
+  />
+  <path
+    d="M28.5 16.5H35.5V26.5H45V33.5H35.5V52.5H28.5V33.5H19V26.5H28.5V16.5Z"
+    fill="#842B25"
+    stroke="#4D1713"
+    stroke-width="0.9"
+  />
+</svg>
