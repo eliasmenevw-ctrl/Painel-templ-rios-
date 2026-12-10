@@ -47,7 +47,10 @@ export interface BookChronicle {
   active: boolean;
   title: string | null;
   author: string | null;
+  year?: string | null;
+  subtitle?: string | null;
   quoteLines: string[];
+  synopsisParagraphs?: string[];
   coverImage: string | null;
   jsonPath: string | null;
 }

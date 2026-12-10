@@ -3,8 +3,8 @@ import { BookChronicle } from '../types/portal';
 /**
  * CRÔNICAS TEMPLÁRIAS — CONFIGURAÇÃO MODULAR DE LIVROS POR MAPA
  * ---------------------------------------------------------------------------
- * - Estrutura preparada para adicionar futuramente os livros de Nasdara,
- *   Sakhal e Livonia sem modificar o leitor digital.
+ * - Estrutura preparada para adicionar futuramente os livros de Sakhal e
+ *   Livonia sem modificar o leitor digital.
  */
 export const CHRONICLES_CONFIG: BookChronicle[] = [
   {
@@ -15,19 +15,30 @@ export const CHRONICLES_CONFIG: BookChronicle[] = [
     title: 'A Lei das Cinzas',
     author: 'Elias Menezes',
     quoteLines: ['Duas causas. Uma ferida.', 'Nenhum lado inocente.'],
-    coverImage: '/assets/aistudio/capa-lei-das-cinzas_1__f83e1d25.jpg',
+    synopsisParagraphs: [
+      'Após o colapso da civilização, Chernarus encontra-se dividida entre a Ordem dos Templários e a Resistência. Enquanto uma luta para preservar a ordem, a outra reivindica a liberdade.',
+      'Quando os segredos do projeto Pandora começam a emergir, antigas certezas são abaladas, e aqueles que juraram proteger a humanidade precisam questionar suas próprias escolhas.',
+      'Um romance distópico sobre poder, sobrevivência, lealdade, liberdade e os limites da justiça.',
+    ],
+    coverImage: '/assets/aistudio/file_0000000080bc820ea90380cd131ff2a7_f28006f4.png',
     jsonPath: '/assets/aistudio/lei-das-cinzas_d921e89f.json',
   },
   {
     id: 'book-nasdara',
     serverSlug: 'nasdara',
     mapName: 'Nasdara',
-    active: false,
-    title: null,
-    author: null,
+    active: true,
+    title: 'O Peso da Fé',
+    author: 'Elias Menezes',
+    year: '2026',
+    subtitle: 'Continuação de A Lei das Cinzas.',
     quoteLines: [],
-    coverImage: null,
-    jsonPath: null,
+    synopsisParagraphs: [
+      'Em um mundo devastado, Nasdara renasce como uma sociedade organizada e próspera. Entretanto, quando a fé se transforma em instrumento de poder, os Templários encontram uma realidade que desafia suas próprias convicções.',
+      'Uma história sobre liberdade, justiça, intolerância, honra e o verdadeiro significado da fé.',
+    ],
+    coverImage: '/assets/aistudio/capa-o-peso-da-fe_b6ad97c6.jpg',
+    jsonPath: '/assets/aistudio/o-peso-da-fe.json',
   },
   {
     id: 'book-sakhal',

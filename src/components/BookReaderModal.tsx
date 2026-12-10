@@ -700,8 +700,16 @@ export const BookReaderModal: React.FC<BookReaderModalProps> = ({
                     <h3 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
                       {book.title}
                     </h3>
+                    {book.subtitle && (
+                      <p className="mt-2 font-book text-sm italic sm:text-base">
+                        {book.subtitle}
+                      </p>
+                    )}
                     {book.author && (
-                      <p className={`mt-1 text-sm ${t.muted}`}>{book.author}</p>
+                      <p className={`mt-1.5 text-sm ${t.muted}`}>
+                        {book.author}
+                        {book.year ? ` · ${book.year}` : ''}
+                      </p>
                     )}
 
                     {book.quoteLines.length > 0 && (

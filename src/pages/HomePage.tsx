@@ -1,5 +1,6 @@
-import React from 'react';
-import { BookOpen } from 'lucide-react';
+import React, { useState } from 'react';
+import { BookOpen, ChevronDown } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { getActiveChronicles } from '../config/chronicles';
 import { getActiveServers } from '../config/servers';
 import { SITE_CONFIG } from '../config/site';
@@ -30,6 +31,15 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const activeServers = getActiveServers();
   const activeChronicles = getActiveChronicles();
+  const shouldReduceMotion = useReducedMotion();
+  const [expandedSynopses, setExpandedSynopses] = useState<Record<string, boolean>>({});
+
+  const toggleSynopsis = (bookId: string) => {
+    setExpandedSynopses((prev) => ({
+      ...prev,
+      [bookId]: !prev[bookId],
+    }));
+  };
 
   return (
     <div>
@@ -176,61 +186,128 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8">
-            {activeChronicles.map((book) => (
-              <article
-                key={book.id}
-                className="flex flex-row items-start gap-5 sm:items-center sm:gap-8"
-              >
-                {/* Capa oficial preservando proporções originais */}
-                <div className="w-32 shrink-0 overflow-hidden rounded-sm border border-[#E9E1D3]/15 bg-[#101011] shadow-2xl sm:w-44">
-                  <ResilientImage
-                    src={book.coverImage}
-                    alt={`Capa oficial do livro ${book.title ?? book.mapName}`}
-                    fallbackTitle={book.title ?? book.mapName}
-                    className="block h-auto w-full object-contain"
-                  />
-                </div>
+          <div
+            className={`grid grid-cols-1 gap-10 ${
+              activeChronicles.length > 1 ? 'lg:grid-cols-2 lg:gap-10' : ''
+            }`}
+          >
+            {activeChronicles.map((book) => {
+              const isExpanded = Boolean(expandedSynopses[book.id]);
 
-                {/* Dados literários do livro */}
-                <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-semibold tracking-[0.22em] text-[#B8544B] uppercase sm:text-xs">
-                    Território: {book.mapName}
-                  </p>
-
-                  <h3 className="mt-1.5 font-display text-2xl font-bold tracking-wide text-[#E9E1D3] sm:text-4xl">
-                    {book.title}
-                  </h3>
-
-                  {book.quoteLines.length > 0 && (
-                    <blockquote className="mt-3 font-book text-sm leading-relaxed italic text-[#E9E1D3]/85 sm:text-base">
-                      {book.quoteLines.map((line, index) => (
-                        <span key={index} className="block">
-                          {line}
-                        </span>
-                      ))}
-                    </blockquote>
-                  )}
-
-                  {book.author && (
-                    <p className="mt-3 text-xs tracking-wide text-[#E9E1D3]/60 sm:text-sm">
-                      {book.author}
-                    </p>
-                  )}
-
-                  <div className="mt-5">
-                    <button
-                      type="button"
-                      onClick={() => onOpenBook(book)}
-                      className="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-sm border border-[#842B25] bg-[#842B25]/85 px-5 py-2 text-xs font-semibold tracking-wider text-[#E9E1D3] transition-colors duration-150 hover:bg-[#842B25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9E1D3] sm:text-sm"
-                    >
-                      <BookOpen size={15} />
-                      <span>Ler livro</span>
-                    </button>
+              return (
+                <article
+                  key={book.id}
+                  className="flex h-full flex-row items-start gap-4 sm:gap-6"
+                >
+                  {/* Capa oficial preservando proporções originais */}
+                  <div className="w-28 shrink-0 overflow-hidden rounded-sm border border-[#E9E1D3]/15 bg-[#101011] shadow-2xl sm:w-40">
+                    <ResilientImage
+                      src={book.coverImage}
+                      alt={`Capa oficial do livro ${book.title ?? book.mapName}`}
+                      fallbackTitle={book.title ?? book.mapName}
+                      className="block h-auto w-full object-contain"
+                    />
                   </div>
-                </div>
-              </article>
-            ))}
+
+                  {/* Dados literários do livro */}
+                  <div className="flex h-full min-w-0 flex-1 flex-col">
+                    <div>
+                      <p className="text-[11px] font-semibold tracking-[0.22em] text-[#B8544B] uppercase sm:text-xs">
+                        Território: {book.mapName}
+                      </p>
+
+                      <h3 className="mt-1.5 font-display text-2xl font-bold tracking-wide text-[#E9E1D3] sm:text-3xl">
+                        {book.title}
+                      </h3>
+
+                      {book.subtitle && (
+                        <p className="mt-1.5 font-book text-sm leading-relaxed italic text-[#E9E1D3]/85 sm:text-base">
+                          {book.subtitle}
+                        </p>
+                      )}
+
+                      {book.quoteLines.length > 0 && (
+                        <blockquote className="mt-1.5 font-book text-sm leading-relaxed italic text-[#E9E1D3]/85 sm:text-base">
+                          {book.quoteLines.map((line, index) => (
+                            <span key={index} className="block">
+                              {line}
+                            </span>
+                          ))}
+                        </blockquote>
+                      )}
+
+                      {book.synopsisParagraphs && book.synopsisParagraphs.length > 0 && (
+                        <div className="mt-3">
+                          <div className="relative">
+                            <motion.div
+                              initial={false}
+                              animate={{ height: isExpanded ? 'auto' : '4.875em' }}
+                              transition={{
+                                duration: shouldReduceMotion ? 0 : 0.34,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className="overflow-hidden text-xs leading-[1.625] text-[#E9E1D3]/75 sm:text-sm sm:leading-[1.625]"
+                            >
+                              <div className="space-y-2">
+                                {book.synopsisParagraphs.map((paragraph, index) => (
+                                  <p key={index}>{paragraph}</p>
+                                ))}
+                              </div>
+                            </motion.div>
+
+                            <div
+                              aria-hidden="true"
+                              className={`pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#16120F] via-[#16120F]/80 to-transparent transition-opacity duration-300 ${
+                                isExpanded ? 'opacity-0' : 'opacity-100'
+                              }`}
+                            />
+                          </div>
+
+                          <div className="mt-1 flex justify-center">
+                            <button
+                              type="button"
+                              onClick={() => toggleSynopsis(book.id)}
+                              aria-expanded={isExpanded}
+                              aria-label={
+                                isExpanded
+                                  ? `Recolher sinopse de ${book.title ?? book.mapName}`
+                                  : `Expandir sinopse de ${book.title ?? book.mapName}`
+                              }
+                              className="inline-flex h-7 w-10 cursor-pointer items-center justify-center rounded-sm text-[#E9E1D3]/55 transition-colors duration-200 hover:text-[#E9E1D3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#842B25]"
+                            >
+                              <ChevronDown
+                                size={15}
+                                className={`transition-transform duration-300 ease-out ${
+                                  isExpanded ? 'rotate-180 text-[#B8544B]' : ''
+                                }`}
+                              />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {book.author && (
+                        <p className="mt-2.5 text-xs tracking-wide text-[#E9E1D3]/60 sm:text-sm">
+                          {book.author}
+                          {book.year ? ` · ${book.year}` : ''}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="mt-auto pt-5">
+                      <button
+                        type="button"
+                        onClick={() => onOpenBook(book)}
+                        className="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-sm border border-[#842B25] bg-[#842B25]/85 px-5 py-2 text-xs font-semibold tracking-wider text-[#E9E1D3] transition-colors duration-150 hover:bg-[#842B25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9E1D3] sm:text-sm"
+                      >
+                        <BookOpen size={15} />
+                        <span>Ler livro</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
