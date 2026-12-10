@@ -41,8 +41,8 @@ export const CHRONICLES_CONFIG: BookChronicle[] = [
     ],
     coverImage: '/assets/aistudio/capa-o-peso-da-fe_b6ad97c6.jpg',
     jsonPath: '/assets/aistudio/o-peso-da-fe.json',
-    pdfPath: '/assets/aistudio/O-Peso-da-Fe_bb553142.pdf',
-    pdfDownloadName: 'O-Peso-da-Fe.pdf',
+    pdfPath: '/assets/aistudio/O_Peso_da_F__4d37f001.pdf',
+    pdfDownloadName: 'O Peso da Fé.pdf',
   },
   {
     id: 'book-sakhal',
