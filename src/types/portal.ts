@@ -53,4 +53,6 @@ export interface BookChronicle {
   synopsisParagraphs?: string[];
   coverImage: string | null;
   jsonPath: string | null;
+  pdfPath?: string | null;
+  pdfDownloadName?: string | null;
 }

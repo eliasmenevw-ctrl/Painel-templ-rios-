@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, ChevronDown } from 'lucide-react';
+import { BookOpen, ChevronDown, Download } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { getActiveChronicles } from '../config/chronicles';
 import { getActiveServers } from '../config/servers';
@@ -295,14 +295,28 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
 
                     <div className="mt-auto pt-5">
-                      <button
-                        type="button"
-                        onClick={() => onOpenBook(book)}
-                        className="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-sm border border-[#842B25] bg-[#842B25]/85 px-5 py-2 text-xs font-semibold tracking-wider text-[#E9E1D3] transition-colors duration-150 hover:bg-[#842B25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9E1D3] sm:text-sm"
-                      >
-                        <BookOpen size={15} />
-                        <span>Ler livro</span>
-                      </button>
+                      <div className="grid grid-cols-2 gap-2 sm:inline-grid sm:min-w-[248px] sm:gap-3">
+                        <button
+                          type="button"
+                          onClick={() => onOpenBook(book)}
+                          className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-[#842B25] bg-[#842B25] px-3 py-2 text-xs font-semibold tracking-wider text-[#E9E1D3] transition-colors duration-150 hover:bg-[#99332C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9E1D3] sm:gap-2 sm:px-4 sm:text-sm"
+                        >
+                          <BookOpen size={15} className="shrink-0" />
+                          <span>Ler</span>
+                        </button>
+
+                        {book.pdfPath && (
+                          <a
+                            href={book.pdfPath}
+                            download={book.pdfDownloadName ?? undefined}
+                            aria-label={`Baixar ${book.title ?? book.mapName} em PDF`}
+                            className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-sm border border-[#842B25] bg-[#101011] px-3 py-2 text-xs font-semibold tracking-wider text-[#E9E1D3] transition-colors duration-150 hover:bg-[#842B25]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9E1D3] sm:gap-2 sm:px-4 sm:text-sm"
+                          >
+                            <Download size={15} className="shrink-0" />
+                            <span>Baixar</span>
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </article>

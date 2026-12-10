@@ -22,6 +22,8 @@ export const CHRONICLES_CONFIG: BookChronicle[] = [
     ],
     coverImage: '/assets/aistudio/file_0000000080bc820ea90380cd131ff2a7_f28006f4.png',
     jsonPath: '/assets/aistudio/lei-das-cinzas_d921e89f.json',
+    pdfPath: '/assets/aistudio/A_Lei_das_Cinzas_2d335e00.pdf',
+    pdfDownloadName: 'A-Lei-das-Cinzas.pdf',
   },
   {
     id: 'book-nasdara',
@@ -39,6 +41,8 @@ export const CHRONICLES_CONFIG: BookChronicle[] = [
     ],
     coverImage: '/assets/aistudio/capa-o-peso-da-fe_b6ad97c6.jpg',
     jsonPath: '/assets/aistudio/o-peso-da-fe.json',
+    pdfPath: '/assets/aistudio/O-Peso-da-Fe_bb553142.pdf',
+    pdfDownloadName: 'O-Peso-da-Fe.pdf',
   },
   {
     id: 'book-sakhal',
