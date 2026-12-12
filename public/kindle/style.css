@@ -1,0 +1,230 @@
+/* Edicao leve para leitores Kindle e telas de tinta eletronica */
+
+body {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0 auto;
+  max-width: 42em;
+  padding: 18px 16px 36px 16px;
+}
+
+a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #000000;
+  margin: 20px 0;
+}
+
+.site-header {
+  border-bottom: 2px solid #000000;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+}
+
+.site-kicker {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0 0 6px 0;
+  text-transform: uppercase;
+}
+
+.site-title {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 0 0 6px 0;
+}
+
+.site-subtitle {
+  font-size: 16px;
+  font-style: italic;
+  margin: 0;
+}
+
+.top-links {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  margin: 10px 0 0 0;
+}
+
+.book-card {
+  border: 1px solid #000000;
+  margin-bottom: 26px;
+  padding: 16px;
+}
+
+.book-cover {
+  border: 1px solid #000000;
+  display: block;
+  height: auto;
+  margin: 0 0 14px 0;
+  width: 160px;
+}
+
+.book-map {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+}
+
+.book-title {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 0 0 6px 0;
+}
+
+.book-meta {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  margin: 0 0 10px 0;
+}
+
+.book-quote {
+  border-left: 2px solid #000000;
+  font-style: italic;
+  margin: 10px 0 12px 0;
+  padding-left: 12px;
+}
+
+.synopsis p {
+  margin: 0 0 10px 0;
+}
+
+.actions {
+  margin-top: 14px;
+}
+
+.btn {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  color: #000000;
+  display: inline-block;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 4px 8px 4px 0;
+  padding: 8px 14px;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: #000000;
+  border: 1px solid #000000;
+  color: #ffffff;
+}
+
+.btn-disabled {
+  background-color: #ffffff;
+  border: 1px solid #999999;
+  color: #666666;
+  display: inline-block;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  margin: 4px 8px 4px 0;
+  padding: 8px 14px;
+}
+
+.chapter-list {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+}
+
+.chapter-list li {
+  border-bottom: 1px solid #cccccc;
+  margin: 0;
+  padding: 0;
+}
+
+.chapter-list a {
+  display: block;
+  padding: 10px 4px;
+  text-decoration: none;
+}
+
+.chapter-list-num {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.nav-bar {
+  border-bottom: 1px solid #000000;
+  border-top: 1px solid #000000;
+  margin: 16px 0 22px 0;
+  padding: 10px 0;
+}
+
+.nav-status {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  margin: 6px 0 0 0;
+}
+
+.chapter-book-label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+}
+
+.chapter-content h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 10px 0 8px 0;
+}
+
+.chapter-content h2 {
+  font-size: 20px;
+  font-style: italic;
+  font-weight: normal;
+  line-height: 1.35;
+  margin: 0 0 22px 0;
+}
+
+.chapter-content p {
+  margin: 0 0 1em 0;
+  text-align: left;
+}
+
+.chapter-content p.ornament {
+  font-size: 20px;
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+.chapter-content.front-matter {
+  padding: 12px 0;
+  text-align: center;
+}
+
+.chapter-content.front-matter p {
+  text-align: center;
+}
+
+.site-footer {
+  border-top: 1px solid #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  margin-top: 32px;
+  padding-top: 14px;
+}

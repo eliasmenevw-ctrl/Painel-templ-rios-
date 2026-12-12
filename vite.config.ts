@@ -9,6 +9,29 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'serve-kindle-static-index',
+        apply: 'serve',
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            if (req.url) {
+              const [pathname, query] = req.url.split('?');
+              if (
+                pathname === '/kindle' ||
+                pathname === '/kindle/' ||
+                pathname === '/kindle/a-lei-das-cinzas' ||
+                pathname === '/kindle/a-lei-das-cinzas/' ||
+                pathname === '/kindle/o-peso-da-fe' ||
+                pathname === '/kindle/o-peso-da-fe/'
+              ) {
+                const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
+                req.url = `${normalized}index.html${query ? `?${query}` : ''}`;
+              }
+            }
+            next();
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

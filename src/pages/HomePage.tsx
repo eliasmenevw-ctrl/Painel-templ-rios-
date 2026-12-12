@@ -323,6 +323,15 @@ export const HomePage: React.FC<HomePageProps> = ({
               );
             })}
           </div>
+
+          <div className="mt-8 border-t border-[#E9E1D3]/10 pt-4 text-center sm:text-right">
+            <a
+              href="/kindle/"
+              className="inline-block text-xs tracking-wide text-[#E9E1D3]/50 underline decoration-[#E9E1D3]/25 underline-offset-4 transition-colors duration-150 hover:text-[#E9E1D3]/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#842B25]"
+            >
+              Versão leve para Kindle
+            </a>
+          </div>
         </div>
       </section>
     </div>
