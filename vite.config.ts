@@ -10,12 +10,43 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       {
-        name: 'serve-kindle-static-index',
+        name: 'serve-static-subpaths-dev',
         apply: 'serve',
         configureServer(server) {
-          server.middlewares.use((req, _res, next) => {
+          server.middlewares.use((req, res, next) => {
             if (req.url) {
               const [pathname, query] = req.url.split('?');
+              if (pathname === '/ferramentas' || pathname.startsWith('/ferramentas/')) {
+                const accept = req.headers.accept || '';
+                const isHtml =
+                  accept.includes('text/html') ||
+                  pathname === '/ferramentas' ||
+                  pathname === '/ferramentas/' ||
+                  pathname === '/ferramentas/index.html';
+
+                res.setHeader('Cache-Control', 'no-store');
+                res.setHeader('X-Content-Type-Options', 'nosniff');
+                res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+
+                if (isHtml) {
+                  const htmlPath = path.resolve(__dirname, 'public/ferramentas/index.html');
+                  res.statusCode = 403;
+                  res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+                  res.end(fs.readFileSync(htmlPath, 'utf8'));
+                  return;
+                }
+
+                res.statusCode = 403;
+                res.setHeader('Content-Type', 'application/json; charset=UTF-8');
+                res.end(
+                  JSON.stringify({
+                    ok: false,
+                    locked: true,
+                    message: 'Acesso bloqueado até a instalação dos arquivos definitivos.',
+                  })
+                );
+                return;
+              }
               if (
                 pathname === '/kindle' ||
                 pathname === '/kindle/' ||

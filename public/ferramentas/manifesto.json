@@ -1,0 +1,13 @@
+{
+  "name": "Central de Ferramentas ADM — Templários",
+  "status": "locked",
+  "plannedToolsCount": 53,
+  "plannedVanillaFilesCount": 166,
+  "vanillaModules": [
+    "/ferramentas/vanilla-chernarus.js",
+    "/ferramentas/vanilla-livonia.js",
+    "/ferramentas/vanilla-sakhal.js",
+    "/ferramentas/vanilla-nasdara.js"
+  ],
+  "tools": []
+}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, ChevronDown, Download } from 'lucide-react';
+import { BookOpen, ChevronDown, Download, Lock } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { getActiveChronicles } from '../config/chronicles';
 import { getActiveServers } from '../config/servers';
@@ -334,6 +334,19 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Acesso discreto à Central de Ferramentas ADM */}
+      <div className="border-t border-[#E9E1D3]/10 bg-[#101011]">
+        <div className="mx-auto flex max-w-5xl justify-center px-4 py-5 sm:px-6">
+          <a
+            href="/ferramentas/"
+            className="inline-flex min-h-[36px] items-center gap-2 rounded-sm border border-[#842B25]/70 bg-[#151517] px-4 py-1.5 text-xs font-medium tracking-wider text-[#E9E1D3]/85 transition-colors duration-150 hover:border-[#842B25] hover:bg-[#842B25]/20 hover:text-[#E9E1D3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#842B25]"
+          >
+            <Lock size={13} className="shrink-0 text-[#B8544B]" aria-hidden="true" />
+            <span>Ferramentas ADM</span>
+          </a>
+        </div>
+      </div>
     </div>
   );
 };
